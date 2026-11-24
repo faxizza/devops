@@ -1,0 +1,19 @@
+
+stages:
+  - test
+  - deploy
+
+test:
+  stage: test
+  image: python:3.12
+  script:
+    - pip install pytest
+    - python -m pytest -v
+
+deploy:
+  stage: deploy
+  image: python:3.12
+  script:
+    - echo "Deployment successful!"
+  only:
+    - main
