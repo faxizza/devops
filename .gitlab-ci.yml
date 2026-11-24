@@ -1,6 +1,7 @@
 
 stages:
   - test
+  - build
   - deploy
 
 test:
@@ -10,10 +11,20 @@ test:
     - pip install pytest
     - python -m pytest -v
 
+build:
+  stage: build
+  image: python:3.12
+  script:
+    - echo "Rapport de notes généré par la CI" > report.txt
+  artifacts:
+    paths:
+      - report.txt
+
 deploy:
   stage: deploy
   image: python:3.12
   script:
-    - echo "Deployment successful!"
+    - echo "Contenu du rapport :"
+    - cat report.txt
   only:
     - main
